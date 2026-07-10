@@ -1,0 +1,6 @@
+# Скрипты запускаются на Linux-сервере — держим переводы строк LF всегда,
+# иначе CRLF из Windows ломает bash (`\r` в конце строк).
+*.sh   text eol=lf
+*.yml  text eol=lf
+*.bed  text eol=lf
+*.gff  text eol=lf
