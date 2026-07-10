@@ -20,3 +20,8 @@ analyses/*/results/
 run.log
 _results_from_server/
 .DS_Store
+
+# --- Windows-ярлыки и логи ---
+*.lnk
+*.log
+log.txt

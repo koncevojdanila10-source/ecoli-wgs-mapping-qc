@@ -7,5 +7,15 @@ mkdir -p "$DATA_DIR"
 fetch "$REF_URL" "$REF_FASTA"
 fetch "$R1_URL"  "$R1"
 fetch "$R2_URL"  "$R2"
-[[ -s "$REF_GFF" ]] || warn "Нет $REF_GFF — анализ 10_qualimap_bamqc будет пропущен (доложи GFF вручную)."
+
+# GFF-аннотация для 10_qualimap_bamqc: качаем .gff.gz и распаковываем в $REF_GFF.
+if [[ -s "$REF_GFF" ]]; then
+  ok "Уже готово, пропускаю: $REF_GFF"
+else
+  gz="$DATA_DIR/U00096.gff.gz"
+  fetch "$REF_GFF_URL" "$gz"
+  log "Распаковываю аннотацию -> $REF_GFF"
+  gunzip -c "$gz" > "$REF_GFF" && rm -f "$gz" || die "Не удалось распаковать GFF"
+  ok "GFF готов: $REF_GFF"
+fi
 ok "E. coli данные в $DATA_DIR"
