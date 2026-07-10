@@ -1,11 +1,11 @@
-# Showcase — ключевые результаты (E. coli)
+# Showcase — key results (E. coli)
 
-Небольшие сводные отчёты, доказывающие, что пайплайн отработал.
-Тяжёлые файлы (BAM, индексы, сырые данные) в репозиторий не входят — они
-воспроизводятся запуском пайплайна (см. [../README.md](../README.md)).
+Small summary reports proving the pipeline ran successfully. Heavy files (BAM,
+indices, raw data) are not part of the repository — they are reproduced by
+running the pipeline (see [../README.md](../README.md)).
 
-| Файл | Что это |
-|------|---------|
-| `multiqc_report.html` | единый интерактивный QC-отчёт по всем 11 шагам (открыть в браузере) |
-| `samtools_stats.txt` | статистика выравнивания (`samtools stats`) |
-| `mosdepth_summary.txt` | сводка по глубине покрытия генома |
+| File | What it is |
+|------|------------|
+| `multiqc_report.html` | a single interactive QC report over all 11 steps (open in a browser) |
+| `samtools_stats.txt` | alignment statistics (`samtools stats`) |
+| `mosdepth_summary.txt` | genome coverage-depth summary |

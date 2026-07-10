@@ -1,19 +1,19 @@
-# Эксперимент: E. coli — ДНК / WGS
+# Experiment: E. coli — DNA / WGS
 
-Самодостаточный пайплайн картирования (bwa-mem2) с полным QC. **Эта папка —
-отдельный репозиторий**: `git init` прямо здесь.
+A self-contained read-mapping pipeline (bwa-mem2) with full QC. **This folder
+is a standalone repository** — run `git init` right here.
 
-## Структура
+## Structure
 
 ```
 ecoli_dna/
-├── config.sh            # все параметры (данные, потоки, пути результатов)
-├── lib/common.sh        # общие функции
-├── envs/                # conda-окружения (mapping, QC_fastq)
-├── 00_setup.sh          # создать окружения
-├── 01_download.sh       # скачать референс + риды в data/
-├── data/                # входные данные (создаётся при скачивании)
-├── analyses/            # КАЖДЫЙ анализ — своя папка со своим results/
+├── config.sh            # all parameters (data, threads, result paths)
+├── lib/common.sh        # shared functions
+├── envs/                # conda environments (mapping, QC_fastq)
+├── 00_setup.sh          # create the environments
+├── 01_download.sh       # download reference + reads into data/
+├── data/                # input data (created on download)
+├── analyses/            # EACH analysis has its own folder with its own results/
 │   ├── 01_fastqc/
 │   ├── 02_index/
 │   ├── 03_align/
@@ -25,39 +25,42 @@ ecoli_dna/
 │   ├── 09_coverage_mosdepth/
 │   ├── 10_qualimap_bamqc/
 │   └── 11_multiqc/
-├── run_all.sh           # весь эксперимент по порядку
-└── ssh/run_remote.sh    # запуск на удалённом сервере
+├── run_all.sh           # the whole experiment in order
+└── ssh/run_remote.sh    # run on a remote server
 ```
 
-## Запуск
+## Running
 
 ```bash
-bash run_all.sh                       # всё: setup → download → все анализы → multiqc
-# или по шагам:
+bash run_all.sh                       # everything: setup → download → all analyses → multiqc
+# or step by step:
 bash 00_setup.sh
 bash 01_download.sh
-bash analyses/03_align/run.sh         # любой анализ отдельно
+bash analyses/03_align/run.sh         # any single analysis on its own
 bash analyses/11_multiqc/run.sh
 ```
 
-На сервере: `REMOTE=prep07@biocalc.site bash ssh/run_remote.sh`
+On a server: `REMOTE=prep07@biocalc.site bash ssh/run_remote.sh`
 
-## Зависимости между анализами
+## Dependencies between analyses
 
-Каждый анализ пишет в свою `results/`, следующий читает именованный артефакт из
-предыдущего (пути заданы в `config.sh`): `02_index` → `03_align` →
-`04_markduplicates` → (05–10 QC читают BAM из 04) → `11_multiqc` собирает всё.
+Each analysis writes to its own `results/`, and the next one reads a named
+artifact from the previous (paths are defined in `config.sh`): `02_index` →
+`03_align` → `04_markduplicates` → (05–10 QC read the BAM from 04) →
+`11_multiqc` aggregates everything.
 
-## Результаты
+## Results
 
-Полные результаты (BAM, отчёты) не хранятся в репозитории — воспроизводятся
-запуском пайплайна. Ключевые сводные отчёты — в [`showcase/`](showcase/):
+Full results (BAM files, reports) are not stored in the repository — they are
+reproduced by running the pipeline. Key summary reports are in
+[`showcase/`](showcase/):
 
-- `multiqc_report.html` — единый QC-отчёт по всем 11 шагам;
-- `samtools_stats.txt` — статистика выравнивания;
-- `mosdepth_summary.txt` — сводка по покрытию.
+- `multiqc_report.html` — a single QC report covering all 11 steps;
+- `samtools_stats.txt` — alignment statistics;
+- `mosdepth_summary.txt` — coverage summary.
 
-## Аннотация
+## Annotation
 
-`data/U00096.gff` (нужна для `10_qualimap_bamqc`) скачивается **автоматически**
-в `01_download.sh` — GenBank-версия GCA_000005845.2, seqid `U00096.3`.
+`data/U00096.gff` (needed for `10_qualimap_bamqc`) is downloaded
+**automatically** in `01_download.sh` — the GenBank version GCA_000005845.2,
+seqid `U00096.3`.
