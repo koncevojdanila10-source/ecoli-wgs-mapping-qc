@@ -1,0 +1,9 @@
+# Окружение 'QC_fastq' — QC ридов и агрегатор отчётов.
+# conda env create -f envs/qc_fastq.yml
+name: QC_fastq
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - fastqc
+  - multiqc

@@ -1,0 +1,13 @@
+# Окружение 'mapping' — выравнивание и постобработка BAM.
+# conda env create -f envs/mapping.yml
+name: mapping
+channels:
+  - conda-forge
+  - bioconda
+dependencies:
+  - bwa-mem2
+  - samtools
+  - picard
+  - preseq
+  - mosdepth
+  - qualimap
